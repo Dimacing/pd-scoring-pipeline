@@ -130,9 +130,7 @@ def main() -> None:
     parser.add_argument("--metrics-out", default="metrics.json")
     parser.add_argument("--roc-plot", default="reports/figures/roc_curve.png")
     parser.add_argument("--model", choices=["logreg", "rf", "gb"], default="gb")
-    parser.add_argument(
-        "--search-method", choices=["grid", "random"], default="grid"
-    )
+    parser.add_argument("--search-method", choices=["grid", "random"], default="grid")
     parser.add_argument("--cv-folds", type=int, default=3)
     parser.add_argument("--n-iter", type=int, default=10)
     parser.add_argument("--random-state", type=int, default=42)

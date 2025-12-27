@@ -8,6 +8,7 @@ import zipfile
 import pandas as pd
 import great_expectations as ge
 from great_expectations.core import ExpectationSuite
+
 try:
     from great_expectations.expectations.expectation_configuration import (
         ExpectationConfiguration,
@@ -17,9 +18,7 @@ except ImportError:  # Fallback for older Great Expectations versions.
         ExpectationConfiguration,
     )
 
-_EXPECTATION_CONFIG_PARAMS = set(
-    inspect.signature(ExpectationConfiguration).parameters
-)
+_EXPECTATION_CONFIG_PARAMS = set(inspect.signature(ExpectationConfiguration).parameters)
 _EXPECTATION_TYPE_FIELD = (
     "type" if "type" in _EXPECTATION_CONFIG_PARAMS else "expectation_type"
 )
@@ -27,9 +26,7 @@ _LEGACY_EXPECTATION_TYPE_FIELD = (
     "expectation_type" if _EXPECTATION_TYPE_FIELD == "type" else "type"
 )
 _SUITE_PARAMS = set(inspect.signature(ExpectationSuite).parameters)
-_SUITE_NAME_FIELD = (
-    "name" if "name" in _SUITE_PARAMS else "expectation_suite_name"
-)
+_SUITE_NAME_FIELD = "name" if "name" in _SUITE_PARAMS else "expectation_suite_name"
 _LEGACY_SUITE_NAME_FIELD = (
     "expectation_suite_name" if _SUITE_NAME_FIELD == "name" else "name"
 )
