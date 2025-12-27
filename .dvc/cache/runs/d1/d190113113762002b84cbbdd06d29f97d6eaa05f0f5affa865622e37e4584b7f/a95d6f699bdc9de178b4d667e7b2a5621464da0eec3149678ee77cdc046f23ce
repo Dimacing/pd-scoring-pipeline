@@ -1,0 +1,28 @@
+cmd: python -m src.data.make_dataset --input data/raw/UCI_Credit_Card.csv.zip 
+  --output-dir data/processed --test-size 0.2 --random-state 42
+deps:
+- path: data/expectations/credit_data_suite.json
+  hash: md5
+  md5: 62bca28f71b8c2f68a8f0ac24324f112
+  size: 6849
+- path: data/raw/UCI_Credit_Card.csv.zip
+  hash: md5
+  md5: 8d7806e08f2d10e4ddf04d4d3c3e2705
+  size: 1025318
+- path: src/data/make_dataset.py
+  hash: md5
+  md5: 948ec904890a6deaef8d4b60621919e0
+  size: 2253
+- path: src/data/validation.py
+  hash: md5
+  md5: 211866f19f04b7760d3578a0ff08fd18
+  size: 7637
+outs:
+- path: data/processed/test.csv
+  hash: md5
+  md5: 85bd388d638d86b857c3a249586de917
+  size: 702071
+- path: data/processed/train.csv
+  hash: md5
+  md5: 8a7e9f4e4deace83478b63ff7432b21c
+  size: 2806456

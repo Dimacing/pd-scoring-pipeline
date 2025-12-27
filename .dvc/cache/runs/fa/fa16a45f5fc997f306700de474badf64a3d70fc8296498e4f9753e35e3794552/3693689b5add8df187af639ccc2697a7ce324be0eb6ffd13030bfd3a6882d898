@@ -1,0 +1,42 @@
+cmd: python -m src.models.train --train-path data/processed/train.csv 
+  --test-path data/processed/test.csv --model-out 
+  models/credit_default_model.pkl --metrics-out metrics.json --roc-plot 
+  reports/figures/roc_curve.png
+deps:
+- path: data/processed/test.csv
+  hash: md5
+  md5: 85bd388d638d86b857c3a249586de917
+  size: 702071
+- path: data/processed/train.csv
+  hash: md5
+  md5: 8a7e9f4e4deace83478b63ff7432b21c
+  size: 2806456
+- path: src/features/build_features.py
+  hash: md5
+  md5: 1795082c4f2cabd7f7cdf0633a2bc897
+  size: 2052
+- path: src/models/metrics.py
+  hash: md5
+  md5: bc2af101e4d0a9f5d697149ef20ccc1b
+  size: 718
+- path: src/models/pipeline.py
+  hash: md5
+  md5: fee95507ad1b212a868bbe6ff391ec78
+  size: 1116
+- path: src/models/train.py
+  hash: md5
+  md5: dedd4fbbb597a2c37d773f2904a11c03
+  size: 5946
+outs:
+- path: metrics.json
+  hash: md5
+  md5: 3dc3c8aa4f9040f0401b61d599d73f63
+  size: 137
+- path: models/credit_default_model.pkl
+  hash: md5
+  md5: 131fcb45cbb1f694e493e09556be9448
+  size: 274237
+- path: reports/figures/roc_curve.png
+  hash: md5
+  md5: 4ce898f283701987c187a4c9dc706149
+  size: 25947
